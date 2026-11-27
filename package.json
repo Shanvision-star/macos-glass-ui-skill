@@ -1,0 +1,20 @@
+{
+  "name": "macos-glass-ui-skill",
+  "version": "3.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Apple-inspired web glass UI skill and dependency-free opt-in materials",
+  "exports": {
+    ".": {
+      "types": "./skills/macos-glass-ui/assets/glass.d.ts",
+      "import": "./skills/macos-glass-ui/assets/glass.mjs"
+    },
+    "./glass.css": "./skills/macos-glass-ui/assets/glass.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check skills/macos-glass-ui/assets/glass.mjs && node --check scripts/build.mjs && node scripts/check.mjs",
+    "test": "python tests/acceptance.py"
+  },
+  "license": "UNLICENSED"
+}

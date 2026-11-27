@@ -1,0 +1,158 @@
+[
+  {
+    "engine": "chromium",
+    "test": "viewport 320x640",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 390x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 430x932",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 640x360",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 844x390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 700x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 701x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 768x1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 1024x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 1280x720",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 1440x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 1920x1080",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "viewport 2560x1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "fixed mouse 0→12 incl. 9→10",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "fixed touch 0→12 incl. 9→10",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "keyboard drawer + query/read/return",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "resize preserves query and state",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "manual solid overrides slider; dark mode",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "reduced motion disables optics motion",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "pointer tracks optical layer not hit geometry",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "200% root-font stress (not browser zoom)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "forced colors focus and solid",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "CSS isolation, nested roots, idempotent cleanup",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "chromium",
+    "test": "no uncaught page errors",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "engine": "firefox",
+    "test": "engine launch/run",
+    "status": "UNRUN",
+    "detail": "Browser executable not installed in local test environment."
+  },
+  {
+    "engine": "webkit",
+    "test": "engine launch/run",
+    "status": "UNRUN",
+    "detail": "Browser executable not installed in local test environment."
+  }
+]
