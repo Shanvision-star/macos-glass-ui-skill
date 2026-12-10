@@ -8,6 +8,8 @@
 
 分析宿主框架、样式、主题、现有交互；读取相应参考文件；在 `data-mg-root` 内选择材质；保留宿主语义及状态；根据字体、间距、圆角和容器宽度适配；执行浏览器验收；明确通过、失败、未运行及人工检查项。正文与数据区默认实色，动态效果仅在局部控件开启，不改变点击区域。
 
+新增可选[控件几何与薄膜光学](skills/macos-glass-ui/references/controls.md)：在原版 `glass.css` 后引入 `assets/controls.css`，按控件选择桌面 36/40/48px 规格，触屏紧凑及普通控件至少 44px；可选择 18/20px 图标、薄膜 M2 和安静图标样式。未启用的控件继续保持原版行为。
+
 ## 维护与发布
 
 单一核心源码生成独立演示页：修改 core 或 `playground/source.html` 后执行 `npm run build`，然后 `npm run check`。按英文 README 安装 Playwright，`npm test` 默认三引擎验证。不得将模拟设备等同于真机、将 CSS 断言等同于视觉质量，或将单引擎结果等同于跨框架认证。公开包不得夹带私人名称、内部资源、凭证、专有字体或真实业务数据。当前状态见 `RELEASE-STATUS.md`。
