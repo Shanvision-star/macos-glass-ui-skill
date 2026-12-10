@@ -4,3 +4,13 @@
 - Visual: per-engine/OS screenshot baselines after human review, not blindly generated approvals; actual background composites and contrast, M0/M1/M2/M3 differentiation, no unnecessary glass, readable typography, visual focus. CSS checks alone cannot establish visual quality.
 - Performance: profile on representative low-end mobile/desktop; record frames, long tasks, GPU/paint overhead. No performance claims until measured.
 - Release: pass required engines (Chromium, Firefox, WebKit), framework adapters compiled/run in real hosts (React, Vue, Svelte and SSR), real-device sampling, screenshot review, privacy and rights review. If blocked, mark release candidate, never stable. Test results attach exact environment and date. `tests/acceptance.py` is a standalone Python Playwright example; adapt selectors and actions to host. No assertion should silently pass because element set is empty.
+
+## Responsive toolbar gate / 响应式工具栏专项验收
+
+Apply when a host implements a responsive toolbar; use the [responsive toolbar rules](responsive.md#responsive-toolbar--响应式工具栏设计规则). Extend the host's Playwright fixtures rather than treating the glass core's standalone results as proof of host behavior.
+
+- Resize the toolbar container independently of the viewport. Cover compact, intermediate, expanded and actual overflow thresholds ±1 CSS px, plus repeated shrink/grow cycles. Assert no clipping, overlap, horizontal page overflow, target shrinkage or oscillation; verify the More trigger fits.
+- Assert task-critical/active states remain discoverable, every action is reachable exactly once in the relevant interaction state, and the direct/overflow versions preserve behavior, accessible name, disabled/selected state and deterministic restoration order. Confirm query, filters and selection survive resizing.
+- Test keyboard navigation, visible focus, Escape/dismissal, focus restoration and moving a focused action into overflow; exercise long Chinese/English labels, pointer/touch target geometry and reduced-motion mode.
+- Capture screenshots at representative container widths, themes and transition boundaries. A new or changed visual baseline requires explicit human approval; automated screenshot regeneration (including `--update-snapshots`) is not an approval mechanism and must not be run to accept changes without that approval.
+- Record browser, fixture, widths, results and baseline-review status as PASS / FAIL / UNRUN. Do not claim visual or interaction validation until the host-specific tests actually run; missing toolbar fixtures are not a passing result.
