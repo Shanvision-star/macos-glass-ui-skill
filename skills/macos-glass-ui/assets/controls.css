@@ -1,0 +1,87 @@
+/* Opt-in Web geometry and thin-film profile. Load after glass.css.
+   Do not alter default controls: opt in per control with data-mg-size,
+   data-mg-optical and/or data-mg-treatment. Host owns semantics. */
+:where([data-mg-root]) {
+  --mg-thin-film: rgb(255 255 255 / .055);
+  --mg-thin-edge: rgb(30 32 36 / .24);
+  --mg-thin-shadow: rgb(30 32 36 / .10);
+  --mg-thin-blur: 1.25px;
+}
+@media (prefers-color-scheme:dark) {
+  :where([data-mg-root]:not([data-mg-theme="light"])) {
+    --mg-thin-film: rgb(255 255 255 / .07);
+    --mg-thin-edge: rgb(255 255 255 / .29);
+    --mg-thin-shadow: rgb(0 0 0 / .22);
+  }
+}
+:where([data-mg-root][data-mg-theme="dark"]) {
+  --mg-thin-film: rgb(255 255 255 / .07);
+  --mg-thin-edge: rgb(255 255 255 / .29);
+  --mg-thin-shadow: rgb(0 0 0 / .22);
+}
+:where([data-mg-root]) :where([data-mg-control][data-mg-size]) {
+  --mg-geometry-target:44px;
+  --mg-glyph-size:20px;
+  --mg-inline-pad:12px;
+  min-inline-size:var(--mg-geometry-target);
+  min-block-size:var(--mg-geometry-target);
+  padding:4px var(--mg-inline-pad);
+  gap:7px;
+  font-size:.875rem;
+  line-height:1.35;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+:where([data-mg-root]) :where([data-mg-control][data-mg-size="large"]) {
+  --mg-geometry-target:48px;
+  --mg-inline-pad:16px;
+}
+@media (hover:hover) and (pointer:fine) {
+  :where([data-mg-root]) :where([data-mg-control][data-mg-size="compact"]) {
+    --mg-geometry-target:36px; --mg-glyph-size:18px; --mg-inline-pad:12px;
+  }
+  :where([data-mg-root]) :where([data-mg-control][data-mg-size="standard"]) {
+    --mg-geometry-target:40px; --mg-glyph-size:20px;
+  }
+}
+/* Coarse, hybrid and explicit touch policy win over desktop density. */
+@media (any-pointer:coarse), (pointer:coarse), (hover:none) {
+  :where([data-mg-root]) :where([data-mg-control][data-mg-size="compact"],[data-mg-control][data-mg-size="standard"]) {
+    --mg-geometry-target:44px; --mg-glyph-size:20px;
+  }
+}
+:where([data-mg-root][data-mg-input="touch"]) :where([data-mg-control][data-mg-size="compact"],[data-mg-control][data-mg-size="standard"]) {
+  --mg-geometry-target:44px; --mg-glyph-size:20px;
+}
+:where([data-mg-root]) :where([data-mg-control][data-mg-size][data-mg-icon]) {
+  inline-size:var(--mg-geometry-target);
+  min-inline-size:var(--mg-geometry-target);
+  block-size:var(--mg-geometry-target);
+  padding:0;
+  gap:0;
+}
+:where([data-mg-root]) :where([data-mg-control][data-mg-size]) :where(svg[data-mg-glyph]) {
+  inline-size:var(--mg-glyph-size);block-size:var(--mg-glyph-size);
+  flex:0 0 auto;display:block;pointer-events:none;
+}
+/* Local thin-film M2 trial, not a global replacement or native Apple effect. */
+:where([data-mg-root]) :where([data-mg-control="regular"][data-mg-optical="thin"]) {
+  --mg-regular-film:var(--mg-thin-film);
+  --mg-regular-blur:var(--mg-thin-blur);
+  --mg-saturate:1.02;
+  --mg-line:var(--mg-thin-edge);
+  --mg-shadow:var(--mg-thin-shadow);
+}
+/* Quiet icon: no permanent glass capsule for frequent secondary actions.
+   Keep the full button target and let core optics appear on interaction. */
+:where([data-mg-root]) :where([data-mg-control][data-mg-icon][data-mg-treatment="quiet"]):where(:not(:hover,:active,:focus-visible,[aria-pressed="true"],[aria-expanded="true"],[aria-selected="true"],[aria-current="page"],[aria-checked="true"])) {
+  background-color:transparent;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:where([data-mg-root]) :where([data-mg-control][data-mg-icon][data-mg-treatment="quiet"]):where(:not(:hover,:active,:focus-visible,[aria-pressed="true"],[aria-expanded="true"],[aria-selected="true"],[aria-current="page"],[aria-checked="true"]))::before,
+:where([data-mg-root]) :where([data-mg-control][data-mg-icon][data-mg-treatment="quiet"]):where(:not(:hover,:active,:focus-visible,[aria-pressed="true"],[aria-expanded="true"],[aria-selected="true"],[aria-current="page"],[aria-checked="true"]))::after {opacity:0;animation:none}
+/* Selected icon has a durable outline, not only an optical flash. */
+:where([data-mg-root]) :where([data-mg-control][data-mg-icon][data-mg-treatment="quiet"]):where([aria-pressed="true"],[aria-expanded="true"],[aria-selected="true"],[aria-checked="true"]) {border-color:var(--mg-ink)}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  :where([data-mg-root]) :where([data-mg-control][data-mg-icon][data-mg-treatment="quiet"]) {background:var(--mg-solid);border-color:var(--mg-line)}
+}
