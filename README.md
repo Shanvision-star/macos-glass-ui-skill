@@ -37,7 +37,7 @@ Serve the files over localhost or your app server for module imports. No build s
 | M2 `regular` | controls with localized light and edge effects |
 | M3 `clear` | exceptional controls over a controlled backdrop |
 
-Root attributes: `data-mg-theme="light"` or `"dark"` (omitted follows system), `data-mg-mode="solid"` for opaque materials, `data-mg-motion="off"` or `"show"` (default working motion). Respect system preferences and preserve native focus and semantics. Use M3 only after contrast review. `--mg-*` variables expose material and geometry parameters. The core does not impose a global layout or font; typography and responsive guidance live in the Skill references.
+Root attributes: `data-mg-theme="light"` or `"dark"` (omitted follows system), `data-mg-mode="solid"` for opaque materials, `data-mg-motion="off"` or `"show"` (default working motion). Respect system preferences and preserve native focus and semantics. Use M3 only after contrast review. `--mg-*` variables expose material and geometry parameters. The core does not impose a global layout or font; typography and responsive guidance live in the Skill references. Optionally import `skills/macos-glass-ui/assets/controls.css` after `glass.css` for opt-in compact/standard/large control geometry, 44px touch minimum, thin-film M2 and quiet icon controls. See [control geometry](skills/macos-glass-ui/references/controls.md). The original core and default sizing remain unchanged.
 
 ## Development and tests
 
